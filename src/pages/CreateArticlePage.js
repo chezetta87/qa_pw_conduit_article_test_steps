@@ -44,6 +44,14 @@ export class CreateArticlePage {
     });
   }
 
+  async assertArticleIsCreated(title) {
+    await test.step(`Assert article '${title}' is created`, async () => {
+      await expect(
+        this.page.getByRole('heading', { name: title }),
+      ).toBeVisible();
+    });
+  }
+
   async assertErrorMessageContainsText(messageText) {
     await test.step(`Assert the '${messageText}' error is shown`, async () => {
       await expect(this.errorMessage).toContainText(messageText);

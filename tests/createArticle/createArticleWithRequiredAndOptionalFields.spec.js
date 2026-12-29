@@ -37,6 +37,7 @@ test('Create an article with required and optional fields', async () => {
   );
   await createArticlePage.fillTagField('JavaScript');
   await createArticlePage.clickPublishArticleButton();
+  await createArticlePage.assertArticleIsCreated('My First Article');
 });
 
 test('Create an article without article description', async () => {
@@ -45,6 +46,7 @@ test('Create an article without article description', async () => {
   await createArticlePage.fillBodyField('This article has no description.');
   await createArticlePage.fillTagField('JavaScript');
   await createArticlePage.clickPublishArticleButton();
+  await createArticlePage.assertArticleIsCreated('Article without description');
 });
 
 test('Create an article without article text', async () => {
@@ -53,6 +55,7 @@ test('Create an article without article text', async () => {
   await createArticlePage.fillDescriptionField('This article has no text.');
   await createArticlePage.fillTagField('JavaScript');
   await createArticlePage.clickPublishArticleButton();
+  await createArticlePage.assertArticleIsCreated('Article without text');
 });
 
 test('Create an article without article tag', async () => {
@@ -61,6 +64,7 @@ test('Create an article without article tag', async () => {
   await createArticlePage.fillDescriptionField('This article has no tag.');
   await createArticlePage.fillBodyField('This is an article without a tag.');
   await createArticlePage.clickPublishArticleButton();
+  await createArticlePage.assertArticleIsCreated('Article without tag');
 });
 
 test('Creat an article without required fields', async () => {
